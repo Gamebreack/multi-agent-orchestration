@@ -17,5 +17,4 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
-| b16 | core/AGENTS.md: when to synthesize independent proposals with `chimera` | pending | [backlog-items/b16.md](backlog-items/b16.md) |
-| b17 | MAO cleanup: branch model in CONTRIBUTING, close out b08–b10 | review | [backlog-items/b17.md](backlog-items/b17.md) |
+| b18 | mao-setup: fixes from the b15 dry run (duplicate skill names, stale header, unverifiable limits) | pending | [backlog-items/b18.md](backlog-items/b18.md) |

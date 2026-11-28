@@ -20,3 +20,5 @@ finished or superseded; append only. An item is not finished until its line is h
 | b08 | 2026-11-28 | Portable, harness-agnostic core merged in PR #1 (791db8d, 2026-10-26) and released as v0.1.0; it has been the installed core since. |
 | b09 | 2026-11-28 | flow-map optional dependency merged in PR #4 (ea83b50, 2026-11-04) and released in v0.2.0. |
 | b10 | 2026-11-28 | Outsider-ready docs (README revamp, flow-map.md, CONTRIBUTING and templates) merged in PRs #5 and #6 (2026-11-04) and released in v0.2.0. |
+| b17 | 2026-11-28 | Operator approved the lesk branch model in CONTRIBUTING (Branches) and the b08–b10 close-out after a fresh-verifier PASS on all 7 criteria; GitHub branch auto-delete is off and only main and lesk are on the remote. |
+| b16 | 2026-11-28 | Superseded, not delivered: the operator chose not to put a rule for the opt-in `chimera` skill into the global core/AGENTS.md; the skill itself plus the existing delegation rules (isolated worktrees, fresh reviewer, commit only on request) cover it. |
