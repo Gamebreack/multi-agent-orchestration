@@ -27,7 +27,10 @@ As-built:
 - Hybrid ICM structure (b02, 2026-09-26): root AGENTS.md (layer 0) + CONTEXT.md (layer 1) +
   stages/01-intake…05-release stage contracts; work items flow intake → design → implement → verify →
   release.
+- Outsider-ready docs (b10): README, `flow-map.md`, `CONTRIBUTING.md` and GitHub templates.
 - Git repo on `main` with origin remote `https://github.com/Gamebreack/multi-agent-orchestration.git`;
+  feature branches stay local and merge into `lesk`, the only branch pushed and PRed to `main`
+  (GitHub auto-delete of head branches is off) (b17);
   versions are tags plus GitHub releases whose notes come from `CHANGELOG.md`, following
   `CONTRIBUTING.md` (Releasing) (b12, 2026-11-06). Commits run pre-commit hooks
   (`.pre-commit-config.yaml`: secret scan, whitespace/YAML hygiene, doc line limits, absolute-home-path
