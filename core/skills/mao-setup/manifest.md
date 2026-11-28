@@ -43,8 +43,9 @@ Removing an owned copy sets that action's `status` to `undone`. A copy in this h
 skills directory is not replaceable if a manifest action for it lists another harness in
 `dependents`.
 
-**Instructions-file check.** In a generated file the generated region runs from the header
-line to the end; content above the header is user content, left untouched. The core part is
+**Instructions-file check.** In a generated file or stub the generated region runs from the
+header line to the end (a stub written without a header: from its import line); content
+above it is user content, left untouched. The core part is
 between the header and the Local heading. A generated file counts as hand-edited (re-run)
 or altered (uninstall) when its core part differs from `core/AGENTS.md` at the commit in
 the `source` of the newest `applied` `write`/`edit` action for that path (run
@@ -53,8 +54,8 @@ and a trailing newline. A stub is hand-edited or altered when its import of
 `<repo>/core/AGENTS.md` is missing or changed; no hash. Only if the commit is unavailable
 for a generated file, compare the recorded `sha256`; it covers the whole file including the
 Local section, so a mismatch is reported as "unverifiable, possibly only Local drift",
-flagged and kept by default. The Local section and content above the header never count.
-On uninstall, only the generated region is removed and content above the header is kept; if
+flagged and kept by default. The Local section and content above the region never count.
+On uninstall, only the generated region is removed and content above it is kept; if
 nothing remains but whitespace, the file is removed or its pre-install backup restored as
 before.
 
