@@ -17,4 +17,3 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
-| b18 | mao-setup: fixes from the b15 dry run (duplicate skill names, stale header, unverifiable limits) | pending | [backlog-items/b18.md](backlog-items/b18.md) |

@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 - **`mao-reviewer` turn cap raised from ~30 to ~50:** in real use, about one reviewer in five reached the cap before writing its report and had to be nudged to deliver one. Re-run `mao-setup` to pick up the new cap in harnesses that enforce one. (#11)
+- **`mao-setup` fixes from a dry run:** a skill the harness already sees by name is reused, not linked again as a duplicate; a re-run refreshes only the header when the core body is unchanged and keeps tool-managed marked blocks in the Local section; limits that cannot be cited from live docs are reported as "prompt-level, unverified"; manifest dependents match by harness name, ignoring version; the manifest is backed up once per run. Re-run `mao-setup` to pick these up.
 - **Branch model documented:** feature branches merge into `lesk`, which is the only branch pushed and PRed to `main` (CONTRIBUTING.md, Branches).
 
 ## [0.2.1] - 2026-11-06
