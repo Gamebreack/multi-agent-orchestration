@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - **Git hooks via pre-commit:** `.pre-commit-config.yaml` runs a gitleaks secret scan, whitespace and YAML hygiene checks, the `AGENTS.md` line limits (`scripts/check-doc-length.sh`) and a guard against absolute home paths; see CONTRIBUTING.md (Git hooks).
+- **`chimera` optional dependency:** `mao-setup` offers the [Chimera](https://github.com/Gamebreack/Chimera) skill (y/N), linked like `verify`, `megaplan` and `flow-map`.
 
 ### Changed
 - **`mao-reviewer` turn cap raised from ~30 to ~50:** in real use, about one reviewer in five reached the cap before writing its report and had to be nudged to deliver one. Re-run `mao-setup` to pick up the new cap in harnesses that enforce one. (#11)
