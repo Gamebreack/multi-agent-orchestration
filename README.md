@@ -98,6 +98,7 @@ Each is asked separately (y/N) during install.
 | `verify` | An independent verification panel for pre-release checks | [Gamebreack/agent-verification](https://github.com/Gamebreack/agent-verification) |
 | `megaplan` | A plan-tracking backlog for a project | [Gamebreack/megaplan](https://github.com/Gamebreack/megaplan) |
 | `flow-map` | Mermaid flow maps of a repo | [Gamebreack/flow-map](https://github.com/Gamebreack/flow-map) |
+| `chimera` | One verified patch synthesized from independent implementation proposals | [Gamebreack/Chimera](https://github.com/Gamebreack/Chimera) |
 | `grilling` and `grill-me` | Stress-test a plan by being questioned | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 Install commands and exact sources: `core/skills/mao-setup/SKILL.md`, step 3.

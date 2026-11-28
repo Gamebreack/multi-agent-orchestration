@@ -104,7 +104,7 @@ flowchart TD
     AG["<b>Your agent harness</b><br/>runs the main agent"]
     MAO["<b>MAO repo</b><br/>core/AGENTS.md + mao-* skills"]
     CFG[("<b>Local MAO state</b><br/>~/.config/mao manifest, backups")]
-    UP["<b>Optional dependencies</b><br/>OpenSpec, verify, megaplan, flow-map, …"]
+    UP["<b>Optional dependencies</b><br/>verify, megaplan, flow-map, chimera, …"]
     SUB["<b>Role agents</b><br/>mao-* subagents in the harness"]
     PRJ["<b>Your project</b><br/>code, tests, git"]
 
@@ -171,4 +171,4 @@ Glossary: [docs/megaplan/glossary.md](docs/megaplan/glossary.md).
 
 When the flow changes, the map changes in the same PR. To update, see what changed since the commit below.
 
-Updated 2026-11-05 · multi-agent-orchestration docs/b12-ladder-changelog babaabc
+Updated 2026-11-28 · multi-agent-orchestration feat/b15-chimera-dependency 939c6b2
