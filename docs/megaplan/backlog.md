@@ -17,4 +17,3 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
-| b27 | Rename the optional skills to match their repos | in-progress | backlog-items/b27.md |
