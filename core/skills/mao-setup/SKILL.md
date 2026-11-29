@@ -160,9 +160,9 @@ step 2 skills rule. Show the exact command and source before asking.
 | `megaplan` skill | https://github.com/Gamebreack/megaplan (`skills/megaplan`) | link the skill dir |
 | `flow-map` skill | https://github.com/Gamebreack/flow-map (`.agents/skills/flow-map`) | link the skill dir |
 | `chimera` skill | https://github.com/Gamebreack/Chimera (`skills/chimera`) | link the skill dir |
-| `session-modes` skill | https://github.com/Gamebreack/Janus (`skills/session-modes`) | link the skill dir |
-| `progress-display` skill | https://github.com/Gamebreack/Abacus (`skills/progress-display`) | link the skill dir |
-| `item-report` skill | https://github.com/Gamebreack/Herald (`skills/item-report`) | link the skill dir |
+| `janus` skill | https://github.com/Gamebreack/Janus (`skills/janus`) | link the skill dir |
+| `abacus` skill | https://github.com/Gamebreack/Abacus (`skills/abacus`) | link the skill dir |
+| `herald` skill | https://github.com/Gamebreack/Herald (`skills/herald`) | link the skill dir |
 | `grilling`, `grill-me` | https://github.com/mattpocock/skills | `npx skills add mattpocock/skills` |
 
 Every "link the skill dir" row: reuse a local checkout (ask for its path or search the usual
