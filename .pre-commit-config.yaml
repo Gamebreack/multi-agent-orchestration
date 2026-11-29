@@ -54,7 +54,7 @@ repos:
         files: (^|/)\.env(\..*)?$
         stages: [pre-commit]
 
-      # Checks the commit being pushed (not the checkout); does not re-invoke pre-commit.
+      # Checks every commit being pushed (not the checkout); does not re-invoke pre-commit.
       - id: pre-push-checks
         name: pre-push checks (.env, home paths, doc length)
         entry: scripts/hooks/pre_push.sh
