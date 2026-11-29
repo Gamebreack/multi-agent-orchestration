@@ -16,8 +16,8 @@ As-built:
 - Portable core (b08): `core/AGENTS.md` (global instructions, roles by tier), seven role skills
   (`core/skills/mao-{scout,mechanical,implementer,hard-implementer,reviewer,verifier,documenter}`),
   `core/skills/mao-setup` (agent-run install/uninstall procedure with backups and a manifest; offers
-  optional skills `verify`, `megaplan`, `flow-map`, `chimera` (b15), `session-modes`, `progress-display`
-  and `item-report` (b25); skips skills the harness already
+  optional skills `verify`, `megaplan`, `flow-map`, `chimera` (b15), `janus`, `abacus`
+  and `herald` (b25, renamed b27); skips skills the harness already
   sees, never touches another harness's copies, and matches harnesses by name (b18)) and
   the opt-in `core/skills/second-brain-interface` template.
 - Shared policies
