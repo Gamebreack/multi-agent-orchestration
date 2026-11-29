@@ -17,4 +17,3 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
-| b21 | Pre-push checks the pushed commit (Codex findings on PR #16) | review | [b21](backlog-items/b21.md) |
