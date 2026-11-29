@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - **Git hooks via pre-commit:** `.pre-commit-config.yaml` runs a gitleaks secret scan, whitespace and YAML hygiene checks, the `AGENTS.md` line limits (`scripts/check-doc-length.sh`) and a guard against absolute home paths; see CONTRIBUTING.md (Git hooks).
+- **Push hook and `.env` guard:** a `no-env-file` commit hook rejects `.env` files, and a pre-push hook (`scripts/hooks/pre_push.sh`) re-checks all tracked files for `.env` files, absolute home paths and the doc line limits. One `pre-commit install` now installs both hooks; re-run it in existing clones.
 - **`chimera` optional dependency:** `mao-setup` offers the [Chimera](https://github.com/Gamebreack/Chimera) skill (y/N), linked like `verify`, `megaplan` and `flow-map`.
 
 ### Changed
