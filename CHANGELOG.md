@@ -13,6 +13,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - **`mao-setup` fixes from a dry run:** a skill the harness already sees by name is reused, not linked again as a duplicate; a re-run refreshes only the header when the core body is unchanged and keeps tool-managed marked blocks in the Local section; limits that cannot be cited from live docs are reported as "prompt-level, unverified"; manifest dependents match by harness name, ignoring version; the manifest is backed up once per run. Re-run `mao-setup` to pick these up.
 - **Branch model documented:** feature branches merge into `lesk`, which is the only branch pushed and PRed to `main` (CONTRIBUTING.md, Branches).
 
+### Fixed
+- **`second-brain-interface` frontmatter is valid YAML:** the `description` held an unquoted `: `, so strict parsers (`npx skills`, PyYAML) rejected the header and skipped the skill; it is now quoted, wording unchanged.
+
 ## [0.2.1] - 2026-11-06
 
 Tightens how changes get verified and documents how MAO is released. Re-run `mao-setup` to pick up the `core/AGENTS.md` change.
