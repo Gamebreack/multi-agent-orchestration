@@ -1,74 +1,84 @@
 #!/usr/bin/env bash
-# Pre-push checks on the COMMIT BEING PUSHED, never the checkout (staged or uncommitted
-# changes cannot hide anything): no .env files, no symlink targets or file contents with
-# absolute home paths, doc line limits. Commit = PRE_COMMIT_TO_REF, else
-# PRE_COMMIT_LOCAL_BRANCH, else HEAD. Limit: pre-commit passes only the first pushed ref.
-# Same home-path pattern and exclusions as the no-absolute-home-path commit hook.
-# Does not call pre-commit. Fails closed on any unexpected error.
+# Pre-push checks on every COMMIT BEING PUSHED, never the checkout (staged or uncommitted
+# changes cannot hide anything). Per commit: no .env files, no absolute home paths in file
+# contents (binary included) or symlink targets, doc line limits. Same home-path pattern and
+# exclusions as the no-absolute-home-path commit hook.
+# Commits = tip --not --remotes (and not PRE_COMMIT_FROM_REF); tip = PRE_COMMIT_TO_REF, else
+# PRE_COMMIT_LOCAL_BRANCH, else HEAD. Fails closed on any unexpected error.
+# Does not call pre-commit.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 fail=0
 
 REF="${PRE_COMMIT_TO_REF:-${PRE_COMMIT_LOCAL_BRANCH:-HEAD}}"
-sha=$(git rev-parse --verify --quiet "$REF^{commit}") || {
+tip=$(git rev-parse --verify --quiet "$REF^{commit}") || {
   echo "pre-push: cannot resolve '$REF' to a commit" >&2
   exit 1
 }
-echo "pre-push: checking commit $sha ($REF)"
+exclude=()
+from="${PRE_COMMIT_FROM_REF:-}"
+if [ -n "$from" ] && [[ ! "$from" =~ ^0+$ ]] && fsha=$(git rev-parse --verify --quiet "$from^{commit}"); then
+  exclude=("^$fsha")
+fi
+commits=$(git rev-list "$tip" "${exclude[@]}" --not --remotes)
+if [ -z "$commits" ]; then
+  echo "pre-push: nothing to check (everything is already on a remote)"
+  exit 0
+fi
+echo "pre-push: checking $(wc -l <<<"$commits") commit(s) up to $REF"
 
-# One tree pass: .env paths, and the target of every symlink (mode 120000).
-# Symlinks are not subject to the file exclusions.
-git ls-tree -r -z --full-tree "$sha" | PUSH_SHA="$sha" python3 -I -c '
+scan='
 import os, re, subprocess, sys
-pat = re.compile(r"(?<![A-Za-z0-9._~-])(/home/|/Users/)[A-Za-z0-9._-]+")
+commit = os.environ["PUSH_SHA"]
+short = commit[:10]
+pat = re.compile(rb"(?<![A-Za-z0-9._~-])(/home/|/Users/)[A-Za-z0-9._-]+")
 env = re.compile(r"(^|/)\.env(\..*)?$")
+skip = {".pre-commit-config.yaml", "scripts/hooks/pre_push.sh"}
+tree = subprocess.run(["git", "ls-tree", "-r", "-z", "--full-tree", commit],
+                      stdout=subprocess.PIPE, check=True).stdout
+cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 bad = 0
-for rec in sys.stdin.buffer.read().split(b"\0"):
+for rec in tree.split(b"\0"):
     if not rec:
         continue
-    meta, _, path = rec.partition(b"\t")
+    meta, _, raw = rec.partition(b"\t")
     mode, _, objsha = meta.split(b" ")
-    p = path.decode("utf-8", "replace")
-    if env.search(p):
-        print("pre-push: .env file in pushed commit:", p, file=sys.stderr)
+    path = raw.decode("utf-8", "replace")
+    if env.search(path):
+        print("pre-push: %s: .env file: %s" % (short, path), file=sys.stderr)
         bad = 1
+    if mode not in (b"100644", b"100755", b"120000"):
+        continue  # gitlinks and anything else without blob contents
+    cat.stdin.write(objsha + b"\n")
+    cat.stdin.flush()
+    head = cat.stdout.readline().split()
+    if len(head) != 3 or head[1] != b"blob":
+        raise SystemExit("pre-push: cat-file failed for " + path)
+    data = cat.stdout.read(int(head[2]))
+    cat.stdout.read(1)  # trailing newline
     if mode == b"120000":
-        target = subprocess.run(["git", "cat-file", "blob", objsha.decode()],
-                                stdout=subprocess.PIPE, check=True).stdout.decode("utf-8", "replace")
-        if pat.search(target):
-            print("pre-push: symlink to absolute home path:", p, "->", target, file=sys.stderr)
+        if pat.search(data):
+            print("pre-push: %s: symlink %s -> %s" % (short, path, data.decode("utf-8", "replace")), file=sys.stderr)
             bad = 1
+    elif path not in skip:
+        m = pat.search(data)
+        if m:
+            print("pre-push: %s: absolute home path: %s:%d" % (short, path, data.count(b"\n", 0, m.start()) + 1),
+                  file=sys.stderr)
+            bad = 1
+cat.stdin.close()
+if cat.wait() != 0:
+    raise SystemExit("pre-push: git cat-file exited non-zero")
 sys.exit(bad)
-' || fail=1
+'
 
-# git grep is a cheap prefilter (exit 1 = no match, >1 = error -> fail closed); python applies
-# the full regex, whose lookbehind skips URL paths such as https://host/home/x.
-PUSH_SHA="$sha" python3 -I -c '
-import os, re, subprocess, sys
-sha = os.environ["PUSH_SHA"]
-pat = re.compile(r"(?<![A-Za-z0-9._~-])(/home/|/Users/)[A-Za-z0-9._-]+")
-r = subprocess.run(
-    ["git", "-c", "color.grep=never", "-c", "color.ui=never",
-     "grep", "--no-color", "-I", "-z", "-n", "-E", "(/home/|/Users/)[A-Za-z0-9._-]+", sha, "--", ".",
-     ":(exclude).pre-commit-config.yaml", ":(exclude)scripts/hooks/pre_push.sh"],
-    stdout=subprocess.PIPE)
-if r.returncode > 1:
-    sys.exit("pre-push: git grep failed (exit %d)" % r.returncode)
-bad = 0
-prefix = (sha + ":").encode()
-# record format with -z -n on a commit: sha:path NUL lineno NUL content LF
-for m in re.finditer(rb"([^\0]+)\0(\d+)\0([^\n]*)\n", r.stdout):
-    if pat.search(m.group(3).decode("utf-8", "replace")):
-        path = m.group(1)
-        if path.startswith(prefix):
-            path = path[len(prefix):]
-        print("pre-push: absolute home path:", path.decode("utf-8", "replace") + ":" + m.group(2).decode(),
-              file=sys.stderr)
-        bad = 1
-sys.exit(bad)
-' || fail=1
-
-scripts/check-doc-length.sh "$sha" || fail=1
+for c in $commits; do
+  PUSH_SHA="$c" python3 -I -c "$scan" || fail=1
+  out=$(scripts/check-doc-length.sh "$c" 2>&1) || {
+    fail=1
+    sed "s/^/pre-push: ${c:0:10}: /" <<<"$out" >&2
+  }
+done
 
 exit "$fail"
