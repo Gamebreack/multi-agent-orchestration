@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Pre-push checks on every COMMIT BEING PUSHED, never the checkout (staged or uncommitted
 # changes cannot hide anything). Per commit: no .env files, no absolute home paths in file
-# contents (binary included) or symlink targets, doc line limits. Same home-path pattern and
-# exclusions as the no-absolute-home-path commit hook.
-# Commits = tip --not --remotes (and not PRE_COMMIT_FROM_REF); tip = PRE_COMMIT_TO_REF, else
-# PRE_COMMIT_LOCAL_BRANCH, else HEAD. Fails closed on any unexpected error.
+# contents (binary included) or symlink targets, doc line limits. Same home-path pattern as the
+# no-absolute-home-path commit hook; no file is exempt (the pattern text does not match itself).
+# Commits = tip --not the destination remote's refs (all remotes if unknown) (and not
+# PRE_COMMIT_FROM_REF); tip = PRE_COMMIT_TO_REF, else PRE_COMMIT_LOCAL_BRANCH, else HEAD.
+# Fails closed on any unexpected error.
 # Does not call pre-commit.
 set -euo pipefail
 
@@ -21,7 +22,10 @@ from="${PRE_COMMIT_FROM_REF:-}"
 if [ -n "$from" ] && [[ ! "$from" =~ ^0+$ ]] && fsha=$(git rev-parse --verify --quiet "$from^{commit}"); then
   exclude=("^$fsha")
 fi
-commits=$(git rev-list "$tip" "${exclude[@]}" --not --remotes)
+# Skip only what the destination remote already has (PRE_COMMIT_REMOTE_NAME); all remotes if unset.
+remotes="--remotes"
+[ -n "${PRE_COMMIT_REMOTE_NAME:-}" ] && remotes="--remotes=$PRE_COMMIT_REMOTE_NAME"
+commits=$(git rev-list "$tip" "${exclude[@]}" --not "$remotes")
 if [ -z "$commits" ]; then
   echo "pre-push: nothing to check (everything is already on a remote)"
   exit 0
@@ -34,7 +38,6 @@ commit = os.environ["PUSH_SHA"]
 short = commit[:10]
 pat = re.compile(rb"(?<![A-Za-z0-9._~-])(/home/|/Users/)[A-Za-z0-9._-]+")
 env = re.compile(r"(^|/)\.env(\..*)?$")
-skip = {".pre-commit-config.yaml", "scripts/hooks/pre_push.sh"}
 tree = subprocess.run(["git", "ls-tree", "-r", "-z", "--full-tree", commit],
                       stdout=subprocess.PIPE, check=True).stdout
 cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -61,7 +64,7 @@ for rec in tree.split(b"\0"):
         if pat.search(data):
             print("pre-push: %s: symlink %s -> %s" % (short, path, data.decode("utf-8", "replace")), file=sys.stderr)
             bad = 1
-    elif path not in skip:
+    else:
         m = pat.search(data)
         if m:
             print("pre-push: %s: absolute home path: %s:%d" % (short, path, data.count(b"\n", 0, m.start()) + 1),
