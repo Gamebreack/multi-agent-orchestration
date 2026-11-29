@@ -17,4 +17,3 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
-| b25 | Add session-modes, progress-display and item-report as optional mao-setup dependencies | review | backlog-items/b25.md |
