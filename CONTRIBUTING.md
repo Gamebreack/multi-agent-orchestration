@@ -15,7 +15,7 @@ Every change keeps the rules in [AGENTS.md](AGENTS.md) and the portability bound
 
 ## Git hooks
 
-This repo uses [pre-commit](https://pre-commit.com), which must be installed; then run `pre-commit install` once per clone. The hooks scan for secrets, fix whitespace and YAML hygiene, enforce the line limits in [AGENTS.md](AGENTS.md), and reject absolute home paths. Run them all with `pre-commit run --all-files`, and never bypass them with `--no-verify`.
+This repo uses [pre-commit](https://pre-commit.com), which must be installed; then run `pre-commit install` once per clone; it installs both the commit and the push hooks. The commit hooks scan for secrets, fix whitespace and YAML hygiene, enforce the line limits in [AGENTS.md](AGENTS.md), and reject absolute home paths and `.env` files. The push hook (`scripts/hooks/pre_push.sh`) checks every commit being pushed (not just the tip, and not your checkout): it rejects `.env` files and absolute home paths (including symlink targets and binary files), and re-runs the line limits. Run the commit hooks on everything with `pre-commit run --all-files`, and never bypass any hook with `--no-verify`.
 
 ## Working on this repo
 

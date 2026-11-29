@@ -6,12 +6,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - **Git hooks via pre-commit:** `.pre-commit-config.yaml` runs a gitleaks secret scan, whitespace and YAML hygiene checks, the `AGENTS.md` line limits (`scripts/check-doc-length.sh`) and a guard against absolute home paths; see CONTRIBUTING.md (Git hooks).
+- **Push hook and `.env` guard:** a `no-env-file` commit hook rejects `.env` files, and a pre-push hook (`scripts/hooks/pre_push.sh`) checks every commit being pushed (not the checkout) for `.env` files, absolute home paths (including symlink targets and binary files) and the doc line limits. One `pre-commit install` now installs both hooks; re-run it in existing clones.
 - **`chimera` optional dependency:** `mao-setup` offers the [Chimera](https://github.com/Gamebreack/Chimera) skill (y/N), linked like `verify`, `megaplan` and `flow-map`.
 
 ### Changed
 - **`mao-reviewer` turn cap raised from ~30 to ~50:** in real use, about one reviewer in five reached the cap before writing its report and had to be nudged to deliver one. Re-run `mao-setup` to pick up the new cap in harnesses that enforce one. (#11)
 - **`mao-setup` fixes from a dry run:** a skill the harness already sees by name is reused, not linked again as a duplicate; a re-run refreshes only the header when the core body is unchanged and keeps tool-managed marked blocks in the Local section; limits that cannot be cited from live docs are reported as "prompt-level, unverified"; manifest dependents match by harness name, ignoring version; the manifest is backed up once per run. Re-run `mao-setup` to pick these up.
 - **Branch model documented:** feature branches merge into `lesk`, which is the only branch pushed and PRed to `main` (CONTRIBUTING.md, Branches).
+
+### Fixed
+- **`second-brain-interface` frontmatter is valid YAML:** the `description` held an unquoted `: `, so strict parsers (`npx skills`, PyYAML) rejected the header and skipped the skill; it is now quoted, wording unchanged.
 
 ## [0.2.1] - 2026-11-06
 
