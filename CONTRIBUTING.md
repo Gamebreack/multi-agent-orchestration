@@ -3,11 +3,11 @@
 ## How to propose a change
 
 1. For anything beyond a small fix, open an issue first and describe the problem.
-2. Then open a pull request against `main` (maintainers from the `lesk` branch, see Branches; contributors without push access from their fork). Every change lands through a pull request.
+2. Then open a pull request against `main` (maintainers from the single development branch, see Branches; contributors without push access from their fork). Every change lands through a pull request.
 
 ## Branches
 
-Work happens on feature branches, which stay local. They merge into `lesk`; only `lesk` is pushed and opened as a pull request against `main`. GitHub does not delete `lesk` after a merge (automatic deletion of head branches is off).
+Work happens on feature branches, which stay local. They merge into a single development branch (`dev`); only `dev` is pushed and opened as a pull request against `main`. GitHub does not delete it after a merge (automatic deletion of head branches is off).
 
 ## Rules a change must keep
 

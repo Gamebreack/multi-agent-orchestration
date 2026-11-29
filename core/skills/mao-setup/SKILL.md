@@ -97,9 +97,8 @@ skill into two directories the harness reads. Present = the harness already sees
 from any directory it reads (step 1). Compare targets as resolved real paths: same, skip;
 different, show both in the plan. Offer "replace after backup" only for a manifest-owned
 copy, or one in this harness's own skills directory (`manifest.md`, Ownership); otherwise
-only keep. The plan lists each skip with its
-reason. Report a skill seen twice; remove only a manifest-owned copy, with backup and
-approval.
+only keep. The plan lists each skip with its reason. Report a skill seen twice; remove only
+a manifest-owned copy, with backup and approval.
 
 **Role subagents.** If the harness has user subagent files, plan one thin file per role
 (scout, mechanical, implementer, hard-implementer, reviewer, verifier, documenter) named
@@ -124,8 +123,7 @@ approval.
   unsupported, and an uncited claim is listed as unverified. Step 4 checks against this;
 - model by the skill's `Tier:` line: per-spawn harness: `inherit`; per-file harness: a model
   per tier from the model list, or ask the user; inherit-only harness: tiers collapse, say
-  so in the plan. Where there is a per-file effort field: fast=low, standard=medium,
-  deep=high;
+  so in the plan. Per-file effort field, if any: fast=low, standard=medium, deep=high;
 - a turn cap, N from the skill's "Keep to ~N turns" line, where live docs show the harness
   enforces one; otherwise "prompt-level, unverified";
 - body: "Read `<repo>/core/skills/mao-<role>/SKILL.md` first and follow it as your charter."
@@ -162,11 +160,13 @@ step 2 skills rule. Show the exact command and source before asking.
 | `megaplan` skill | https://github.com/Gamebreack/megaplan (`skills/megaplan`) | link the skill dir |
 | `flow-map` skill | https://github.com/Gamebreack/flow-map (`.agents/skills/flow-map`) | link the skill dir |
 | `chimera` skill | https://github.com/Gamebreack/Chimera (`skills/chimera`) | link the skill dir |
+| `session-modes` skill | https://github.com/Gamebreack/Janus (`skills/session-modes`) | link the skill dir |
+| `progress-display` skill | https://github.com/Gamebreack/Abacus (`skills/progress-display`) | link the skill dir |
+| `item-report` skill | https://github.com/Gamebreack/Herald (`skills/item-report`) | link the skill dir |
 | `grilling`, `grill-me` | https://github.com/mattpocock/skills | `npx skills add mattpocock/skills` |
 
-`verify`/`megaplan`/`flow-map`/`chimera`: reuse an existing local checkout (ask for its
-path or search the usual project directory); else clone to
-`~/.local/share/mao/vendor/<repo-name>`. Link as in step 2.
+Every "link the skill dir" row: reuse a local checkout (ask for its path or search the usual
+project directory), else clone to `~/.local/share/mao/vendor/<repo-name>`; link as in step 2.
 `npx skills add`: read its live `--help` for agent, scope and skill-selection flags; target
 only this harness (or `~/.agents/skills` if the harness reads it), install only `grilling`
 and `grill-me`, list the exact paths it will write in the plan, and record what it changed

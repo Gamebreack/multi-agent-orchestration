@@ -30,7 +30,7 @@ As-built:
   release.
 - Outsider-ready docs (b10): README, `flow-map.md`, `CONTRIBUTING.md` and GitHub templates.
 - Git repo on `main` with origin remote `https://github.com/Gamebreack/multi-agent-orchestration.git`;
-  feature branches stay local and merge into `lesk`, the only branch pushed and PRed to `main`
+  feature branches stay local and merge into a single development branch (`dev`), the only branch pushed and PRed to `main`
   (GitHub auto-delete of head branches is off) (b17);
   versions are tags plus GitHub releases whose notes come from `CHANGELOG.md`, following
   `CONTRIBUTING.md` (Releasing) (b12, 2026-11-06). Commits run pre-commit hooks
