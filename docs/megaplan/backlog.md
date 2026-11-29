@@ -17,3 +17,4 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
+| b23 | Hook fixes from the third Codex review on PR #16 | review | [b23](backlog-items/b23.md) |
