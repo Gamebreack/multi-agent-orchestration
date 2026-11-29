@@ -1,6 +1,6 @@
 ---
 name: second-brain-interface
-description: Work with a connected Second Brain MCP server: retrieve shared context, search stored knowledge, and maintain memories, decisions, tasks, reminders and handoffs. Use when the user wants to consult or update their brain, or continue work recorded there. Requires a Second Brain MCP server; opt-in.
+description: "Work with a connected Second Brain MCP server: retrieve shared context, search stored knowledge, and maintain memories, decisions, tasks, reminders and handoffs. Use when the user wants to consult or update their brain, or continue work recorded there. Requires a Second Brain MCP server; opt-in."
 ---
 
 # Second Brain interface

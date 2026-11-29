@@ -17,3 +17,4 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
+| b19 | Quote the `second-brain-interface` SKILL.md description so its frontmatter is valid YAML | review | — |
