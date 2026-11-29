@@ -36,9 +36,8 @@ As-built:
   `CONTRIBUTING.md` (Releasing) (b12, 2026-11-06). Commits run pre-commit hooks
   (`.pre-commit-config.yaml`: secret scan, whitespace/YAML hygiene, doc line limits, absolute-home-path
   guard) (b14, 2026-11-18); one `pre-commit install` also installs a push hook
-  (`scripts/hooks/pre_push.sh`: checks the pushed commit for `.env` files, home paths incl. symlink
-  targets, doc limits) and commits reject `.env`
-  files (b20, 2026-11-29).
+  (`scripts/hooks/pre_push.sh`: checks every pushed commit for `.env` files, home paths incl. symlink
+  targets and binary files, doc limits) and commits reject `.env` files (b20–b22, 2026-11-29).
 - Negatives: no installer scripts, no per-harness files, no manager/orchestrator role, no model IDs.
 
 When an item changes what exists, edit the line it affects rather than appending a new one.
