@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
-- **`session-modes`, `progress-display` and `item-report` optional dependencies:** `mao-setup` offers each skill separately (y/N), from [Janus](https://github.com/Gamebreack/Janus), [Abacus](https://github.com/Gamebreack/Abacus) and [Herald](https://github.com/Gamebreack/Herald), linked like `chimera`.
+- **`janus`, `abacus` and `herald` optional dependencies:** `mao-setup` offers each skill separately (y/N), from [Janus](https://github.com/Gamebreack/Janus), [Abacus](https://github.com/Gamebreack/Abacus) and [Herald](https://github.com/Gamebreack/Herald), linked like `chimera`. The skills are named after their repos and invoked as `/janus`, `/abacus`, `/herald`.
 - **Git hooks via pre-commit:** `.pre-commit-config.yaml` runs a gitleaks secret scan, whitespace and YAML hygiene checks, the `AGENTS.md` line limits (`scripts/check-doc-length.sh`) and a guard against absolute home paths; see CONTRIBUTING.md (Git hooks).
 - **Push hook and `.env` guard:** a `no-env-file` commit hook rejects `.env` files, and a pre-push hook (`scripts/hooks/pre_push.sh`) checks every commit being pushed (not the checkout) for `.env` files, absolute home paths (including symlink targets and binary files) and the doc line limits. One `pre-commit install` now installs both hooks; re-run it in existing clones.
 - **`chimera` optional dependency:** `mao-setup` offers the [Chimera](https://github.com/Gamebreack/Chimera) skill (y/N), linked like `verify`, `megaplan` and `flow-map`.
