@@ -8,6 +8,8 @@
 # Fails closed on any unexpected error.
 # Does not call pre-commit.
 set -euo pipefail
+# Scan the objects git actually sends: pack transfer ignores refs/replace, so must we.
+export GIT_NO_REPLACE_OBJECTS=1
 
 cd "$(git rev-parse --show-toplevel)"
 fail=0

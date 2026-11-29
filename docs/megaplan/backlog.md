@@ -17,3 +17,4 @@ An item leaves this file at close-out — finished or superseded — as defined 
 
 | ID | Title | Status | Item file |
 |---|---|---|---|
+| b24 | Push hook ignores replacement objects | review | [b24](backlog-items/b24.md) |
