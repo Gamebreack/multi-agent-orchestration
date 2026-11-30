@@ -95,7 +95,7 @@ Point your agent at the `SKILL.md` in your changed checkout and ask for a dry ru
 
 Versions follow SemVer: patch for fixes and wording; minor for a new skill, optional dependency, stage, or setup behavior; major for breaking changes to role names, the setup manifest, or the install layout.
 
-1. In a pull request, move the `[Unreleased]` entries in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD` and update the compare links.
-2. Run pre-release verification from the verification ladder (`core/AGENTS.md`, Delegation step 8) on that pull request while it is up to date with `main`, and merge only with no open BLOCKER or SHOULD-FIX finding. If any change other than recording the verdict lands afterwards, run it again.
+1. In a pull request, move the `[Unreleased]` entries in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`, update the compare links, and update the supported version in `SECURITY.md` on a minor or major release.
+2. Run pre-release verification from the verification ladder (`core/AGENTS.md`, Delegation step 8) on that pull request while it is up to date with `main`, and merge only after the verifier passes (`ready`) and the review panel has no open BLOCKER or SHOULD-FIX finding. If any change other than recording the verdict lands afterwards, run it again.
 3. Only with the operator's approval, which covers this step and the next: after the pull request merges, create the annotated tag `vX.Y.Z` on the merge commit on `main` and push it.
 4. Create the GitHub release with that version's changelog section as its notes: `gh release create vX.Y.Z --verify-tag --title "vX.Y.Z — <summary>" --notes-file <section>`. `--verify-tag` stops the release if the tag from step 3 is not on the remote.
