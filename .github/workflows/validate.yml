@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Run gitleaks secret scan
         run: |
@@ -20,6 +21,6 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
           mkdir -p /tmp/gitleaks
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp/gitleaks gitleaks
-          /tmp/gitleaks/gitleaks dir --no-banner --redact .
+          /tmp/gitleaks/gitleaks git --no-banner --redact
       - name: Check doc line limits
         run: scripts/check-doc-length.sh
