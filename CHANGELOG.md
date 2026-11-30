@@ -5,12 +5,15 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **CI validation workflow and security policy:** added `.github/workflows/validate.yml` (SHA256-verified `gitleaks v8.30.1` directory scan and `scripts/check-doc-length.sh`), `.github/ISSUE_TEMPLATE/config.yml`, and `SECURITY.md`.
 - **`janus`, `abacus` and `herald` optional dependencies:** `mao-setup` offers each skill separately (y/N), from [Janus](https://github.com/Gamebreack/Janus), [Abacus](https://github.com/Gamebreack/Abacus) and [Herald](https://github.com/Gamebreack/Herald), linked like `chimera`. The skills are named after their repos and invoked as `/janus`, `/abacus`, `/herald`.
 - **Git hooks via pre-commit:** `.pre-commit-config.yaml` runs a gitleaks secret scan, whitespace and YAML hygiene checks, the `AGENTS.md` line limits (`scripts/check-doc-length.sh`) and a guard against absolute home paths; see CONTRIBUTING.md (Git hooks).
 - **Push hook and `.env` guard:** a `no-env-file` commit hook rejects `.env` files, and a pre-push hook (`scripts/hooks/pre_push.sh`) checks every commit being pushed (not the checkout) for `.env` files, absolute home paths (including symlink targets and binary files) and the doc line limits. One `pre-commit install` now installs both hooks; re-run it in existing clones.
 - **`chimera` optional dependency:** `mao-setup` offers the [Chimera](https://github.com/Gamebreack/Chimera) skill (y/N), linked like `verify`, `megaplan` and `flow-map`.
 
 ### Changed
+- **Optional skill dependencies pinned to release tags:** `mao-setup` now pins all 7 optional skill repos (`verify@v0.5.1`, `megaplan@v2.0.0`, `flow-map@v0.3.1`, `chimera@v0.2.1`, `janus@v0.2.0`, `abacus@v0.2.0`, `herald@v0.2.0`) and clones with `git clone --branch <tag> --depth 1` when no local checkout is reused.
+- **Docs sweep:** expanded `CONTRIBUTING.md` (quick start, flow diagram, hooks table, pre-PR checklist, required checks) and updated `README.md` with the CI badge, `SECURITY.md` link, and `megaplan` v2.0.0 summary.
 - **`mao-reviewer` turn cap raised from ~30 to ~50:** in real use, about one reviewer in five reached the cap before writing its report and had to be nudged to deliver one. Re-run `mao-setup` to pick up the new cap in harnesses that enforce one. (#11)
 - **`mao-setup` fixes from a dry run:** a skill the harness already sees by name is reused, not linked again as a duplicate; a re-run refreshes only the header when the core body is unchanged and keeps tool-managed marked blocks in the Local section; limits that cannot be cited from live docs are reported as "prompt-level, unverified"; manifest dependents match by harness name, ignoring version; the manifest is backed up once per run. Re-run `mao-setup` to pick these up.
 - **Branch model documented:** feature branches merge into a single development branch (`dev`), the only branch pushed and PRed to `main` (CONTRIBUTING.md, Branches).
