@@ -156,17 +156,16 @@ step 2 skills rule. Show the exact command and source before asking.
 | Dependency | Source (path inside that repo) | How |
 |---|---|---|
 | OpenSpec CLI | https://github.com/Fission-AI/OpenSpec | `npm i -g @fission-ai/openspec` |
-| `verify` skill | https://github.com/Gamebreack/agent-verification (`.agents/skills/verify`) | link the skill dir |
-| `megaplan` skill | https://github.com/Gamebreack/megaplan (`skills/megaplan`) | link the skill dir |
-| `flow-map` skill | https://github.com/Gamebreack/flow-map (`.agents/skills/flow-map`) | link the skill dir |
-| `chimera` skill | https://github.com/Gamebreack/Chimera (`skills/chimera`) | link the skill dir |
-| `janus` skill | https://github.com/Gamebreack/Janus (`skills/janus`) | link the skill dir |
-| `abacus` skill | https://github.com/Gamebreack/Abacus (`skills/abacus`) | link the skill dir |
-| `herald` skill | https://github.com/Gamebreack/Herald (`skills/herald`) | link the skill dir |
+| `verify` skill | https://github.com/Gamebreack/agent-verification (`.agents/skills/verify`) | link the skill dir (`v0.5.1`) |
+| `megaplan` skill | https://github.com/Gamebreack/megaplan (`skills/megaplan`) | link the skill dir (`v2.0.0`) |
+| `flow-map` skill | https://github.com/Gamebreack/flow-map (`.agents/skills/flow-map`) | link the skill dir (`v0.3.1`) |
+| `chimera` skill | https://github.com/Gamebreack/Chimera (`skills/chimera`) | link the skill dir (`v0.2.1`) |
+| `janus` skill | https://github.com/Gamebreack/Janus (`skills/janus`) | link the skill dir (`v0.2.0`) |
+| `abacus` skill | https://github.com/Gamebreack/Abacus (`skills/abacus`) | link the skill dir (`v0.2.0`) |
+| `herald` skill | https://github.com/Gamebreack/Herald (`skills/herald`) | link the skill dir (`v0.2.0`) |
 | `grilling`, `grill-me` | https://github.com/mattpocock/skills | `npx skills add mattpocock/skills` |
 
-Every "link the skill dir" row: reuse a local checkout (ask for its path or search the usual
-project directory), else clone to `~/.local/share/mao/vendor/<repo-name>`; link as in step 2.
+Every "link the skill dir" row: reuse a user-supplied local checkout, else clone the base URL at `refs/tags/<tag>` into `~/.local/share/mao/vendor/<repo-name>` (on rerun, fetch `refs/tags/<tag>:refs/tags/<tag>` without force and checkout `<tag>` in clean manifest-owned clones; leave dirty ones unchanged and report); link as in step 2.
 `npx skills add`: read its live `--help` for agent, scope and skill-selection flags; target
 only this harness (or `~/.agents/skills` if the harness reads it), install only `grilling`
 and `grill-me`, list the exact paths it will write in the plan, and record what it changed

@@ -2,6 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Gamebreack/multi-agent-orchestration)](https://github.com/Gamebreack/multi-agent-orchestration/releases)
 [![License: MIT](https://img.shields.io/github/license/Gamebreack/multi-agent-orchestration)](LICENSE)
+[![Validate](https://img.shields.io/github/actions/workflow/status/Gamebreack/multi-agent-orchestration/validate.yml?label=Validate)](https://github.com/Gamebreack/multi-agent-orchestration/actions/workflows/validate.yml)
 
 MAO turns the coding agent you already use into a planner. It splits each task, hands the pieces to helper agents (*roles*) on cheaper or stronger models, has a fresh agent check the result, and commits only when you ask. MAO is plain Markdown, not code: your agent installs it into the tool it runs in (its *harness*, a coding-agent CLI or app).
 
@@ -96,7 +97,7 @@ Each is asked separately (y/N) during install.
 |---|---|---|
 | OpenSpec CLI | Spec-driven change proposals | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) |
 | `verify` | An independent verification panel for pre-release checks | [Gamebreack/agent-verification](https://github.com/Gamebreack/agent-verification) |
-| `megaplan` | A plan-tracking backlog for a project | [Gamebreack/megaplan](https://github.com/Gamebreack/megaplan) |
+| `megaplan` | Plan-tracking methodology: scoping items, durable ADRs, a live backlog, and resumable logs | [Gamebreack/megaplan](https://github.com/Gamebreack/megaplan) |
 | `flow-map` | Mermaid flow maps of a repo | [Gamebreack/flow-map](https://github.com/Gamebreack/flow-map) |
 | `chimera` | One verified patch synthesized from independent implementation proposals | [Gamebreack/Chimera](https://github.com/Gamebreack/Chimera) |
 | `janus` | Interactive or autonomous mode: when to ask, when to queue and keep working, how to present choices | [Gamebreack/Janus](https://github.com/Gamebreack/Janus) |
@@ -130,15 +131,11 @@ MAO is instructions, not code: your agent carries out each step.
 - Access limits are hard only where the harness can enforce them. Elsewhere they are
   prompt-only, and the setup plan says which.
 
-## Contributing
-
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## Credits
 
 - ICM (Interpretable Context Methodology) by Jake Van Clief: https://github.com/RinDig/Interpretable-Context-Methodology
 - `grilling` and `grill-me` from https://github.com/mattpocock/skills
 
-## License
+## Contributing, security, license
 
-[MIT](LICENSE)
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for checks, hooks, and releases, and [CHANGELOG.md](CHANGELOG.md) for history. Report vulnerabilities privately via [SECURITY.md](SECURITY.md). Licensed under [MIT](LICENSE).
