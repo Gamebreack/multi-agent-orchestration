@@ -165,7 +165,7 @@ step 2 skills rule. Show the exact command and source before asking.
 | `herald` skill | https://github.com/Gamebreack/Herald@v0.2.0 (`skills/herald`) | link the skill dir |
 | `grilling`, `grill-me` | https://github.com/mattpocock/skills | `npx skills add mattpocock/skills` |
 
-Every "link the skill dir" row: reuse a user-supplied local checkout, else `git clone --branch <tag> --depth 1` into `~/.local/share/mao/vendor/<repo-name>` (on rerun, fetch and checkout `<tag>` in manifest-owned vendor clones); link as in step 2.
+Every "link the skill dir" row: reuse a user-supplied local checkout, else `git clone --branch <tag> --depth 1` into `~/.local/share/mao/vendor/<repo-name>` (on rerun, fetch and checkout `<tag>` in clean manifest-owned vendor clones; leave dirty ones unchanged and report); link as in step 2.
 `npx skills add`: read its live `--help` for agent, scope and skill-selection flags; target
 only this harness (or `~/.agents/skills` if the harness reads it), install only `grilling`
 and `grill-me`, list the exact paths it will write in the plan, and record what it changed
