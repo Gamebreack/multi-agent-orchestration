@@ -23,11 +23,11 @@ Thanks for helping. This guide takes you from a clone to a pull request. The rul
 
 ## Required checks
 
-CI runs these commands. They must pass before merge and before release.
+Run locally before opening a pull request (CI runs `scripts/check-doc-length.sh` plus a full-history `gitleaks git --no-banner --redact` scan).
 
 ```bash
-gitleaks dir --no-banner --redact .
 scripts/check-doc-length.sh
+pre-commit run --all-files
 ```
 
 ## How a change flows
@@ -79,7 +79,7 @@ Hooks run on commit and on push. Fix what they report; never use `--no-verify`.
 | Secret scan (gitleaks) | commit | blocks credentials and tokens |
 | `.env` guard | commit | rejects `.env` files and `.env` symlinks |
 | Hygiene | commit | trailing whitespace, end of file, YAML, merge markers, large files |
-| Line limits | commit | `CONTEXT.md < 80`, other Markdown `< 200` (`scripts/check-doc-length.sh`) |
+| Line limits | commit | doc line limits (see [AGENTS.md](AGENTS.md#hard-rules)) |
 | Portability guard | commit | blocks absolute home paths |
 | `scripts/hooks/pre_push.sh` | push | scans every pushed commit for `.env` files, absolute home paths (including symlink targets and binary blobs), and doc line limits |
 
